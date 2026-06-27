@@ -1,6 +1,8 @@
 import Sidebar from './components/Sidebar'
 import useActiveSection from './hooks/useActiveSection'
 import Hero from './components/sections/Hero'
+import About from './components/sections/About'
+import Skills from './components/sections/Skills'
 
 const SECTION_IDS = ['hero', 'about', 'skills', 'projects', 'certifications', 'contact']
 
@@ -12,6 +14,8 @@ export default function App() {
       <Sidebar activeSection={activeSection} />
       <main className="flex-1 overflow-y-auto">
         <Hero />
+        <About />
+        <Skills />
       </main>
     </div>
   )
