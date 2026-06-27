@@ -3,6 +3,8 @@ import useActiveSection from './hooks/useActiveSection'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import Skills from './components/sections/Skills'
+import Projects from './components/sections/Projects'
+import Certifications from './components/sections/Certifications'
 
 const SECTION_IDS = ['hero', 'about', 'skills', 'projects', 'certifications', 'contact']
 
@@ -16,6 +18,8 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
+        <Projects />
+        <Certifications />
       </main>
     </div>
   )
