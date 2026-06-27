@@ -1,4 +1,5 @@
 import Sidebar from './components/Sidebar'
+import MobileNav from './components/MobileNav'
 import useActiveSection from './hooks/useActiveSection'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
@@ -11,18 +12,26 @@ const SECTION_IDS = ['hero', 'about', 'skills', 'projects', 'certifications', 'c
 
 export default function App() {
   const activeSection = useActiveSection(SECTION_IDS)
-
   return (
     <div className="flex min-h-screen bg-slate-50 font-sans">
-      <Sidebar activeSection={activeSection} />
-      <main className="flex-1 overflow-y-auto">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Certifications />
-        <Contact />
-      </main>
+      {/* Desktop sidebar — hidden on mobile */}
+      <div className="hidden md:flex">
+        <Sidebar activeSection={activeSection} />
+      </div>
+
+      <div className="flex-1 flex flex-col">
+        {/* Mobile nav — hidden on desktop */}
+        <MobileNav activeSection={activeSection} />
+
+        <main className="flex-1">
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Certifications />
+          <Contact />
+        </main>
+      </div>
     </div>
   )
 }
