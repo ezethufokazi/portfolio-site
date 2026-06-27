@@ -16,3 +16,16 @@ test('renders name, stack and GitHub link', () => {
     'https://github.com/ezethufokazi/OpenCart-Automation'
   )
 })
+
+test('GitHub link has target="_blank" and rel="noopener noreferrer"', () => {
+  render(
+    <ProjectCard
+      name="Test Project"
+      stack="Test Stack"
+      github="https://github.com/test/repo"
+    />
+  )
+  const link = screen.getByRole('link', { name: /github/i })
+  expect(link).toHaveAttribute('target', '_blank')
+  expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+})

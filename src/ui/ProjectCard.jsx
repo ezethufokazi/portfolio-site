@@ -9,7 +9,7 @@ export default function ProjectCard({ name, stack, github }) {
         rel="noopener noreferrer"
         className="text-blue-600 text-xs hover:underline"
       >
-        ↗ GitHub
+        <span aria-hidden="true">↗ </span>GitHub
       </a>
     </div>
   )
